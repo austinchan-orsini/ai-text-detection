@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "folds_checked": 8,
+  "models_checked": 16,
+  "prediction_rows_checked": 27966,
+  "test_evaluated": false,
+  "checks": [
+    "target exclusion",
+    "equal budgets",
+    "model hashes and C",
+    "training row hashes",
+    "saved models reproduce sampled scores",
+    "fixed thresholds",
+    "identical evaluation passages",
+    "metrics recalculated from predictions"
+  ]
+}

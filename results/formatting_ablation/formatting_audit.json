@@ -1,0 +1,16 @@
+{
+  "changed_dev_rows": 6754,
+  "by_label": {
+    "sum": {
+      "0": 3747,
+      "1": 3007
+    },
+    "count": {
+      "0": 10198,
+      "1": 38458
+    }
+  },
+  "normalized_dev_texts_crossing_splits": 0,
+  "groups_crossing_splits": 0,
+  "test_evaluated": false
+}

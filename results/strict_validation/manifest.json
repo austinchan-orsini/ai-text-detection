@@ -1,0 +1,2371 @@
+{
+  "data": "data/m4_subset.parquet",
+  "data_sha256": "df0b23cbf85a60f4693f475daee544681ebb4d5f224c0555ff6281bf5183536d",
+  "seed": 42,
+  "environment": {
+    "python": "3.13.4",
+    "numpy": "2.3.3",
+    "pandas": "2.3.2",
+    "scipy": "1.15.3",
+    "scikit-learn": "1.8.0",
+    "pyarrow": "26.0.1",
+    "joblib": "1.5.3"
+  },
+  "evaluation_split": "val",
+  "test_evaluated": false,
+  "selection": "source-only macro AUROC, same C within seen/unseen pair",
+  "folds": [
+    {
+      "formatting": "original",
+      "held_out": "chatgpt",
+      "source_generators": [
+        "davinci",
+        "cohere",
+        "dolly"
+      ],
+      "chosen_C": 10.0,
+      "C_search_source_macro_auroc": {
+        "0.3": 0.958053016944357,
+        "1.0": 0.9684996040453872,
+        "3.0": 0.9728708061771508,
+        "10.0": 0.9745647586146277
+      },
+      "n_train_seen": 16776,
+      "n_train_unseen": 16776,
+      "train_class_counts": {
+        "1": 8388,
+        "0": 8388
+      },
+      "tuning_generators": [
+        "cohere",
+        "davinci",
+        "dolly",
+        "human"
+      ],
+      "models": {
+        "seen": {
+          "path": "models/strict/original_chatgpt_seen.joblib",
+          "sha256": "b2fcfe87f4892354db1ce97ef7046906998879a65090205345aeec1a201ed01a",
+          "threshold_5fpr": 0.5344421857275096,
+          "top_features": {
+            "machine": [
+              [
+                "w:how to",
+                8.3
+              ],
+              [
+                "w:this article",
+                6.06
+              ],
+              [
+                "w:article",
+                5.99
+              ],
+              [
+                "w:additionally",
+                5.93
+              ],
+              [
+                "w:such as",
+                5.34
+              ],
+              [
+                "w:important to",
+                4.65
+              ],
+              [
+                "w:show that",
+                4.45
+              ],
+              [
+                "w:this study",
+                4.38
+              ],
+              [
+                "c: th",
+                4.16
+              ],
+              [
+                "c: a ",
+                4.08
+              ],
+              [
+                "w:this work",
+                3.84
+              ],
+              [
+                "c:the",
+                3.72
+              ],
+              [
+                "c: the",
+                3.67
+              ],
+              [
+                "w:and is",
+                3.61
+              ],
+              [
+                "w:examines",
+                3.51
+              ]
+            ],
+            "human": [
+              [
+                "c: , ",
+                -28.36
+              ],
+              [
+                "c:,, ",
+                -9.94
+              ],
+              [
+                "w:references",
+                -9.89
+              ],
+              [
+                "c:.; ",
+                -9.18
+              ],
+              [
+                "c: ,,",
+                -8.83
+              ],
+              [
+                "c: ,, ",
+                -6.93
+              ],
+              [
+                "w:at",
+                -6.77
+              ],
+              [
+                "w:we",
+                -6.28
+              ],
+              [
+                "c:,,,",
+                -6.17
+              ],
+              [
+                "w:so",
+                -5.5
+              ],
+              [
+                "w:there",
+                -5.11
+              ],
+              [
+                "w:are",
+                -5.09
+              ],
+              [
+                "w:will",
+                -5.05
+              ],
+              [
+                "w:in",
+                -5.01
+              ],
+              [
+                "w:you",
+                -4.98
+              ]
+            ]
+          },
+          "training_row_ids_sha256": "9e85ebf1a2abf686734fdd8a0cd078c22f10c54b9f4046b82132c88aa850b651"
+        },
+        "unseen": {
+          "path": "models/strict/original_chatgpt_unseen.joblib",
+          "sha256": "2612d405fe7107db35bc57d9f61a8c53a5669f67e729cd79aa47f0cc5ebc3fd7",
+          "threshold_5fpr": 0.5799348621681042,
+          "top_features": {
+            "machine": [
+              [
+                "w:how to",
+                8.13
+              ],
+              [
+                "w:article",
+                6.27
+              ],
+              [
+                "w:additionally",
+                6.14
+              ],
+              [
+                "w:this article",
+                5.85
+              ],
+              [
+                "w:such as",
+                5.84
+              ],
+              [
+                "w:important to",
+                4.43
+              ],
+              [
+                "c: th",
+                4.42
+              ],
+              [
+                "w:show that",
+                4.37
+              ],
+              [
+                "w:this work",
+                4.26
+              ],
+              [
+                "w:this study",
+                4.22
+              ],
+              [
+                "c: a ",
+                4.17
+              ],
+              [
+                "c:the",
+                3.96
+              ],
+              [
+                "c: the",
+                3.92
+              ],
+              [
+                "w:and is",
+                3.75
+              ],
+              [
+                "c:he ",
+                3.67
+              ]
+            ],
+            "human": [
+              [
+                "c: , ",
+                -29.8
+              ],
+              [
+                "w:references",
+                -10.49
+              ],
+              [
+                "c:,, ",
+                -10.46
+              ],
+              [
+                "c:.; ",
+                -9.64
+              ],
+              [
+                "c: ,,",
+                -9.29
+              ],
+              [
+                "c: ,, ",
+                -7.27
+              ],
+              [
+                "w:at",
+                -7.03
+              ],
+              [
+                "w:we",
+                -6.56
+              ],
+              [
+                "c:,,,",
+                -6.47
+              ],
+              [
+                "w:there",
+                -5.63
+              ],
+              [
+                "w:so",
+                -5.61
+              ],
+              [
+                "w:in",
+                -5.57
+              ],
+              [
+                "w:on",
+                -5.27
+              ],
+              [
+                "w:you",
+                -5.16
+              ],
+              [
+                "w:are",
+                -4.99
+              ]
+            ]
+          },
+          "training_row_ids_sha256": "ba4440c49dc181a7ae8e4af495ca475b57866a15b697b50be6b022b7a0712e72"
+        }
+      }
+    },
+    {
+      "formatting": "original",
+      "held_out": "davinci",
+      "source_generators": [
+        "chatgpt",
+        "cohere",
+        "dolly"
+      ],
+      "chosen_C": 10.0,
+      "C_search_source_macro_auroc": {
+        "0.3": 0.96853401242871,
+        "1.0": 0.9779305738440498,
+        "3.0": 0.9820357589093387,
+        "10.0": 0.9838200695681701
+      },
+      "n_train_seen": 16776,
+      "n_train_unseen": 16776,
+      "train_class_counts": {
+        "1": 8388,
+        "0": 8388
+      },
+      "tuning_generators": [
+        "chatgpt",
+        "cohere",
+        "dolly",
+        "human"
+      ],
+      "models": {
+        "seen": {
+          "path": "models/strict/original_davinci_seen.joblib",
+          "sha256": "b2fcfe87f4892354db1ce97ef7046906998879a65090205345aeec1a201ed01a",
+          "threshold_5fpr": 0.5344421857275096,
+          "top_features": {
+            "machine": [
+              [
+                "w:how to",
+                8.3
+              ],
+              [
+                "w:this article",
+                6.06
+              ],
+              [
+                "w:article",
+                5.99
+              ],
+              [
+                "w:additionally",
+                5.93
+              ],
+              [
+                "w:such as",
+                5.34
+              ],
+              [
+                "w:important to",
+                4.65
+              ],
+              [
+                "w:show that",
+                4.45
+              ],
+              [
+                "w:this study",
+                4.38
+              ],
+              [
+                "c: th",
+                4.16
+              ],
+              [
+                "c: a ",
+                4.08
+              ],
+              [
+                "w:this work",
+                3.84
+              ],
+              [
+                "c:the",
+                3.72
+              ],
+              [
+                "c: the",
+                3.67
+              ],
+              [
+                "w:and is",
+                3.61
+              ],
+              [
+                "w:examines",
+                3.51
+              ]
+            ],
+            "human": [
+              [
+                "c: , ",
+                -28.36
+              ],
+              [
+                "c:,, ",
+                -9.94
+              ],
+              [
+                "w:references",
+                -9.89
+              ],
+              [
+                "c:.; ",
+                -9.18
+              ],
+              [
+                "c: ,,",
+                -8.83
+              ],
+              [
+                "c: ,, ",
+                -6.93
+              ],
+              [
+                "w:at",
+                -6.77
+              ],
+              [
+                "w:we",
+                -6.28
+              ],
+              [
+                "c:,,,",
+                -6.17
+              ],
+              [
+                "w:so",
+                -5.5
+              ],
+              [
+                "w:there",
+                -5.11
+              ],
+              [
+                "w:are",
+                -5.09
+              ],
+              [
+                "w:will",
+                -5.05
+              ],
+              [
+                "w:in",
+                -5.01
+              ],
+              [
+                "w:you",
+                -4.98
+              ]
+            ]
+          },
+          "training_row_ids_sha256": "9e85ebf1a2abf686734fdd8a0cd078c22f10c54b9f4046b82132c88aa850b651"
+        },
+        "unseen": {
+          "path": "models/strict/original_davinci_unseen.joblib",
+          "sha256": "92fd779947f92dea3e9b4664b6230e7f7fbcd0de3536577e010d3f5a206d4eff",
+          "threshold_5fpr": 0.47305743019515145,
+          "top_features": {
+            "machine": [
+              [
+                "w:how to",
+                7.7
+              ],
+              [
+                "w:show that",
+                5.51
+              ],
+              [
+                "w:this work",
+                4.55
+              ],
+              [
+                "c: a ",
+                4.28
+              ],
+              [
+                "w:such as",
+                4.18
+              ],
+              [
+                "w:we show",
+                4.06
+              ],
+              [
+                "w:important to",
+                3.99
+              ],
+              [
+                "w:article",
+                3.82
+              ],
+              [
+                "w:we present",
+                3.74
+              ],
+              [
+                "w:and the",
+                3.61
+              ],
+              [
+                "w:in conclusion",
+                3.55
+              ],
+              [
+                "w:the early",
+                3.53
+              ],
+              [
+                "c: th",
+                3.48
+              ],
+              [
+                "w:that the",
+                3.43
+              ],
+              [
+                "c:the",
+                3.26
+              ]
+            ],
+            "human": [
+              [
+                "c: , ",
+                -27.49
+              ],
+              [
+                "w:references",
+                -9.88
+              ],
+              [
+                "c:,, ",
+                -9.68
+              ],
+              [
+                "c:.; ",
+                -8.62
+              ],
+              [
+                "c: ,,",
+                -8.6
+              ],
+              [
+                "c: ,, ",
+                -6.68
+              ],
+              [
+                "c:,,,",
+                -6.19
+              ],
+              [
+                "w:at",
+                -5.91
+              ],
+              [
+                "w:of",
+                -5.52
+              ],
+              [
+                "w:so",
+                -5.34
+              ],
+              [
+                "w:we",
+                -4.97
+              ],
+              [
+                "w:in",
+                -4.94
+              ],
+              [
+                "w:there",
+                -4.74
+              ],
+              [
+                "c:,,, ",
+                -4.54
+              ],
+              [
+                "c:). ",
+                -4.48
+              ]
+            ]
+          },
+          "training_row_ids_sha256": "0de04cc4703a729cd19bbada9d89f613b28857b5b0414691ae14c8d0d49431d3"
+        }
+      }
+    },
+    {
+      "formatting": "original",
+      "held_out": "cohere",
+      "source_generators": [
+        "chatgpt",
+        "davinci",
+        "dolly"
+      ],
+      "chosen_C": 10.0,
+      "C_search_source_macro_auroc": {
+        "0.3": 0.9603005506568857,
+        "1.0": 0.9715388322583453,
+        "3.0": 0.9763348062616912,
+        "10.0": 0.9782691367386692
+      },
+      "n_train_seen": 16776,
+      "n_train_unseen": 16776,
+      "train_class_counts": {
+        "1": 8388,
+        "0": 8388
+      },
+      "tuning_generators": [
+        "chatgpt",
+        "davinci",
+        "dolly",
+        "human"
+      ],
+      "models": {
+        "seen": {
+          "path": "models/strict/original_cohere_seen.joblib",
+          "sha256": "b2fcfe87f4892354db1ce97ef7046906998879a65090205345aeec1a201ed01a",
+          "threshold_5fpr": 0.5344421857275096,
+          "top_features": {
+            "machine": [
+              [
+                "w:how to",
+                8.3
+              ],
+              [
+                "w:this article",
+                6.06
+              ],
+              [
+                "w:article",
+                5.99
+              ],
+              [
+                "w:additionally",
+                5.93
+              ],
+              [
+                "w:such as",
+                5.34
+              ],
+              [
+                "w:important to",
+                4.65
+              ],
+              [
+                "w:show that",
+                4.45
+              ],
+              [
+                "w:this study",
+                4.38
+              ],
+              [
+                "c: th",
+                4.16
+              ],
+              [
+                "c: a ",
+                4.08
+              ],
+              [
+                "w:this work",
+                3.84
+              ],
+              [
+                "c:the",
+                3.72
+              ],
+              [
+                "c: the",
+                3.67
+              ],
+              [
+                "w:and is",
+                3.61
+              ],
+              [
+                "w:examines",
+                3.51
+              ]
+            ],
+            "human": [
+              [
+                "c: , ",
+                -28.36
+              ],
+              [
+                "c:,, ",
+                -9.94
+              ],
+              [
+                "w:references",
+                -9.89
+              ],
+              [
+                "c:.; ",
+                -9.18
+              ],
+              [
+                "c: ,,",
+                -8.83
+              ],
+              [
+                "c: ,, ",
+                -6.93
+              ],
+              [
+                "w:at",
+                -6.77
+              ],
+              [
+                "w:we",
+                -6.28
+              ],
+              [
+                "c:,,,",
+                -6.17
+              ],
+              [
+                "w:so",
+                -5.5
+              ],
+              [
+                "w:there",
+                -5.11
+              ],
+              [
+                "w:are",
+                -5.09
+              ],
+              [
+                "w:will",
+                -5.05
+              ],
+              [
+                "w:in",
+                -5.01
+              ],
+              [
+                "w:you",
+                -4.98
+              ]
+            ]
+          },
+          "training_row_ids_sha256": "9e85ebf1a2abf686734fdd8a0cd078c22f10c54b9f4046b82132c88aa850b651"
+        },
+        "unseen": {
+          "path": "models/strict/original_cohere_unseen.joblib",
+          "sha256": "ce84e7f86f90c8b889c72ca45c8f26d28c6307d048a0c72feb658fa038b1148b",
+          "threshold_5fpr": 0.532068733050227,
+          "top_features": {
+            "machine": [
+              [
+                "w:article",
+                6.8
+              ],
+              [
+                "w:how to",
+                6.67
+              ],
+              [
+                "w:this article",
+                6.27
+              ],
+              [
+                "w:such as",
+                5.89
+              ],
+              [
+                "w:additionally",
+                5.83
+              ],
+              [
+                "w:this work",
+                4.85
+              ],
+              [
+                "w:this study",
+                4.69
+              ],
+              [
+                "w:this paper",
+                4.41
+              ],
+              [
+                "w:important to",
+                4.18
+              ],
+              [
+                "w:work we",
+                3.87
+              ],
+              [
+                "w:overall",
+                3.55
+              ],
+              [
+                "w:in conclusion",
+                3.48
+              ],
+              [
+                "w:examines",
+                3.4
+              ],
+              [
+                "w:data from",
+                3.37
+              ],
+              [
+                "w:category",
+                3.32
+              ]
+            ],
+            "human": [
+              [
+                "c: , ",
+                -28.78
+              ],
+              [
+                "c:,, ",
+                -10.05
+              ],
+              [
+                "c:.; ",
+                -9.36
+              ],
+              [
+                "w:references",
+                -9.16
+              ],
+              [
+                "c: ,,",
+                -8.91
+              ],
+              [
+                "w:we",
+                -7.18
+              ],
+              [
+                "c: ,, ",
+                -7.01
+              ],
+              [
+                "w:at",
+                -6.26
+              ],
+              [
+                "c:,,,",
+                -6.12
+              ],
+              [
+                "w:in",
+                -5.6
+              ],
+              [
+                "w:are",
+                -5.53
+              ],
+              [
+                "w:you",
+                -5.26
+              ],
+              [
+                "w:so",
+                -5.24
+              ],
+              [
+                "w:will",
+                -5.12
+              ],
+              [
+                "w:there",
+                -4.76
+              ]
+            ]
+          },
+          "training_row_ids_sha256": "d19192aa29c241856f7f43c87c1056223c77b00e6ffc0e4bb96f7741d1431031"
+        }
+      }
+    },
+    {
+      "formatting": "original",
+      "held_out": "dolly",
+      "source_generators": [
+        "chatgpt",
+        "davinci",
+        "cohere"
+      ],
+      "chosen_C": 10.0,
+      "C_search_source_macro_auroc": {
+        "0.3": 0.9766227178921613,
+        "1.0": 0.9844062678465706,
+        "3.0": 0.9873647255165601,
+        "10.0": 0.9886182402427758
+      },
+      "n_train_seen": 16776,
+      "n_train_unseen": 16776,
+      "train_class_counts": {
+        "1": 8388,
+        "0": 8388
+      },
+      "tuning_generators": [
+        "chatgpt",
+        "cohere",
+        "davinci",
+        "human"
+      ],
+      "models": {
+        "seen": {
+          "path": "models/strict/original_dolly_seen.joblib",
+          "sha256": "b2fcfe87f4892354db1ce97ef7046906998879a65090205345aeec1a201ed01a",
+          "threshold_5fpr": 0.5344421857275096,
+          "top_features": {
+            "machine": [
+              [
+                "w:how to",
+                8.3
+              ],
+              [
+                "w:this article",
+                6.06
+              ],
+              [
+                "w:article",
+                5.99
+              ],
+              [
+                "w:additionally",
+                5.93
+              ],
+              [
+                "w:such as",
+                5.34
+              ],
+              [
+                "w:important to",
+                4.65
+              ],
+              [
+                "w:show that",
+                4.45
+              ],
+              [
+                "w:this study",
+                4.38
+              ],
+              [
+                "c: th",
+                4.16
+              ],
+              [
+                "c: a ",
+                4.08
+              ],
+              [
+                "w:this work",
+                3.84
+              ],
+              [
+                "c:the",
+                3.72
+              ],
+              [
+                "c: the",
+                3.67
+              ],
+              [
+                "w:and is",
+                3.61
+              ],
+              [
+                "w:examines",
+                3.51
+              ]
+            ],
+            "human": [
+              [
+                "c: , ",
+                -28.36
+              ],
+              [
+                "c:,, ",
+                -9.94
+              ],
+              [
+                "w:references",
+                -9.89
+              ],
+              [
+                "c:.; ",
+                -9.18
+              ],
+              [
+                "c: ,,",
+                -8.83
+              ],
+              [
+                "c: ,, ",
+                -6.93
+              ],
+              [
+                "w:at",
+                -6.77
+              ],
+              [
+                "w:we",
+                -6.28
+              ],
+              [
+                "c:,,,",
+                -6.17
+              ],
+              [
+                "w:so",
+                -5.5
+              ],
+              [
+                "w:there",
+                -5.11
+              ],
+              [
+                "w:are",
+                -5.09
+              ],
+              [
+                "w:will",
+                -5.05
+              ],
+              [
+                "w:in",
+                -5.01
+              ],
+              [
+                "w:you",
+                -4.98
+              ]
+            ]
+          },
+          "training_row_ids_sha256": "9e85ebf1a2abf686734fdd8a0cd078c22f10c54b9f4046b82132c88aa850b651"
+        },
+        "unseen": {
+          "path": "models/strict/original_dolly_unseen.joblib",
+          "sha256": "63a3d7cbc68e25e396a5b87d6cd3a3a0819280f4794c2d17386f7ca7af3e137a",
+          "threshold_5fpr": 0.41176682531164277,
+          "top_features": {
+            "machine": [
+              [
+                "w:how to",
+                9.15
+              ],
+              [
+                "w:this article",
+                6.64
+              ],
+              [
+                "w:additionally",
+                6.45
+              ],
+              [
+                "w:such as",
+                5.96
+              ],
+              [
+                "w:article",
+                5.38
+              ],
+              [
+                "w:important to",
+                5.06
+              ],
+              [
+                "c: th",
+                4.89
+              ],
+              [
+                "w:this study",
+                4.79
+              ],
+              [
+                "c: a ",
+                4.4
+              ],
+              [
+                "c:the",
+                4.35
+              ],
+              [
+                "c: the",
+                4.31
+              ],
+              [
+                "w:and the",
+                4.15
+              ],
+              [
+                "w:in conclusion",
+                4.07
+              ],
+              [
+                "w:examines",
+                4.01
+              ],
+              [
+                "c:he ",
+                3.96
+              ]
+            ],
+            "human": [
+              [
+                "c: , ",
+                -22.79
+              ],
+              [
+                "w:references",
+                -9.68
+              ],
+              [
+                "c:,, ",
+                -8.21
+              ],
+              [
+                "c:.; ",
+                -7.73
+              ],
+              [
+                "c: ,,",
+                -7.4
+              ],
+              [
+                "w:at",
+                -7.19
+              ],
+              [
+                "c: ,, ",
+                -5.82
+              ],
+              [
+                "c:., ",
+                -5.38
+              ],
+              [
+                "w:are",
+                -5.14
+              ],
+              [
+                "w:you",
+                -5.12
+              ],
+              [
+                "c:,,,",
+                -5.06
+              ],
+              [
+                "w:so",
+                -4.98
+              ],
+              [
+                "w:but",
+                -4.76
+              ],
+              [
+                "w:for",
+                -4.69
+              ],
+              [
+                "c:), ",
+                -4.5
+              ]
+            ]
+          },
+          "training_row_ids_sha256": "b58d3c58a1e4534e1c767e4fa35cf8652c6e5b124754952d89c36091fc99f986"
+        }
+      }
+    },
+    {
+      "formatting": "normalized",
+      "held_out": "chatgpt",
+      "source_generators": [
+        "davinci",
+        "cohere",
+        "dolly"
+      ],
+      "chosen_C": 10.0,
+      "C_search_source_macro_auroc": {
+        "0.3": 0.9579784516349582,
+        "1.0": 0.9673427641563613,
+        "3.0": 0.9711256704565446,
+        "10.0": 0.9725152267517766
+      },
+      "n_train_seen": 16776,
+      "n_train_unseen": 16776,
+      "train_class_counts": {
+        "1": 8388,
+        "0": 8388
+      },
+      "tuning_generators": [
+        "cohere",
+        "davinci",
+        "dolly",
+        "human"
+      ],
+      "models": {
+        "seen": {
+          "path": "models/strict/normalized_chatgpt_seen.joblib",
+          "sha256": "535ca016d7ff2f213d694ae3415cd4cf6f6790382011046362c12cf2c89e9c87",
+          "threshold_5fpr": 0.5373457202246567,
+          "top_features": {
+            "machine": [
+              [
+                "w:how to",
+                8.09
+              ],
+              [
+                "w:article",
+                6.09
+              ],
+              [
+                "w:this article",
+                6.0
+              ],
+              [
+                "w:additionally",
+                5.88
+              ],
+              [
+                "w:such as",
+                5.29
+              ],
+              [
+                "w:show that",
+                4.53
+              ],
+              [
+                "w:important to",
+                4.53
+              ],
+              [
+                "w:this study",
+                4.39
+              ],
+              [
+                "c: th",
+                4.14
+              ],
+              [
+                "c: a ",
+                4.12
+              ],
+              [
+                "w:this work",
+                3.87
+              ],
+              [
+                "c:the",
+                3.71
+              ],
+              [
+                "c: the",
+                3.66
+              ],
+              [
+                "w:and is",
+                3.55
+              ],
+              [
+                "w:is based",
+                3.48
+              ]
+            ],
+            "human": [
+              [
+                "c:., ",
+                -17.9
+              ],
+              [
+                "c:;, ",
+                -10.74
+              ],
+              [
+                "w:references",
+                -9.94
+              ],
+              [
+                "c:.;,",
+                -9.2
+              ],
+              [
+                "c:.;, ",
+                -9.2
+              ],
+              [
+                "w:at",
+                -6.66
+              ],
+              [
+                "w:we",
+                -6.38
+              ],
+              [
+                "c:s., ",
+                -5.58
+              ],
+              [
+                "c:e., ",
+                -5.53
+              ],
+              [
+                "w:so",
+                -5.48
+              ],
+              [
+                "c:e.,",
+                -5.31
+              ],
+              [
+                "w:are",
+                -5.26
+              ],
+              [
+                "c:s.,",
+                -5.26
+              ],
+              [
+                "w:will",
+                -5.22
+              ],
+              [
+                "w:you",
+                -5.18
+              ]
+            ]
+          },
+          "training_row_ids_sha256": "9e85ebf1a2abf686734fdd8a0cd078c22f10c54b9f4046b82132c88aa850b651"
+        },
+        "unseen": {
+          "path": "models/strict/normalized_chatgpt_unseen.joblib",
+          "sha256": "66ab85691ae5714ecfb7edf93a1fb8f5f99680d9080fde24f899cb11629f1e73",
+          "threshold_5fpr": 0.5851704285420639,
+          "top_features": {
+            "machine": [
+              [
+                "w:how to",
+                7.99
+              ],
+              [
+                "w:article",
+                6.41
+              ],
+              [
+                "w:additionally",
+                6.1
+              ],
+              [
+                "w:this article",
+                5.8
+              ],
+              [
+                "w:such as",
+                5.75
+              ],
+              [
+                "w:show that",
+                4.45
+              ],
+              [
+                "c: th",
+                4.39
+              ],
+              [
+                "w:important to",
+                4.3
+              ],
+              [
+                "w:this work",
+                4.27
+              ],
+              [
+                "w:this study",
+                4.23
+              ],
+              [
+                "c: a ",
+                4.2
+              ],
+              [
+                "c:the",
+                3.93
+              ],
+              [
+                "c: the",
+                3.9
+              ],
+              [
+                "w:and is",
+                3.71
+              ],
+              [
+                "c:he ",
+                3.67
+              ]
+            ],
+            "human": [
+              [
+                "c:., ",
+                -18.38
+              ],
+              [
+                "c:;, ",
+                -11.51
+              ],
+              [
+                "w:references",
+                -10.57
+              ],
+              [
+                "c:.;,",
+                -9.75
+              ],
+              [
+                "c:.;, ",
+                -9.75
+              ],
+              [
+                "w:at",
+                -6.94
+              ],
+              [
+                "w:we",
+                -6.66
+              ],
+              [
+                "c:e., ",
+                -5.75
+              ],
+              [
+                "c:s., ",
+                -5.68
+              ],
+              [
+                "w:there",
+                -5.64
+              ],
+              [
+                "w:so",
+                -5.6
+              ],
+              [
+                "w:in",
+                -5.52
+              ],
+              [
+                "c:e.,",
+                -5.51
+              ],
+              [
+                "c:s.,",
+                -5.37
+              ],
+              [
+                "w:you",
+                -5.35
+              ]
+            ]
+          },
+          "training_row_ids_sha256": "ba4440c49dc181a7ae8e4af495ca475b57866a15b697b50be6b022b7a0712e72"
+        }
+      }
+    },
+    {
+      "formatting": "normalized",
+      "held_out": "davinci",
+      "source_generators": [
+        "chatgpt",
+        "cohere",
+        "dolly"
+      ],
+      "chosen_C": 10.0,
+      "C_search_source_macro_auroc": {
+        "0.3": 0.968133535223196,
+        "1.0": 0.976699095679535,
+        "3.0": 0.98035833106512,
+        "10.0": 0.9819726524289206
+      },
+      "n_train_seen": 16776,
+      "n_train_unseen": 16776,
+      "train_class_counts": {
+        "1": 8388,
+        "0": 8388
+      },
+      "tuning_generators": [
+        "chatgpt",
+        "cohere",
+        "dolly",
+        "human"
+      ],
+      "models": {
+        "seen": {
+          "path": "models/strict/normalized_davinci_seen.joblib",
+          "sha256": "535ca016d7ff2f213d694ae3415cd4cf6f6790382011046362c12cf2c89e9c87",
+          "threshold_5fpr": 0.5373457202246567,
+          "top_features": {
+            "machine": [
+              [
+                "w:how to",
+                8.09
+              ],
+              [
+                "w:article",
+                6.09
+              ],
+              [
+                "w:this article",
+                6.0
+              ],
+              [
+                "w:additionally",
+                5.88
+              ],
+              [
+                "w:such as",
+                5.29
+              ],
+              [
+                "w:show that",
+                4.53
+              ],
+              [
+                "w:important to",
+                4.53
+              ],
+              [
+                "w:this study",
+                4.39
+              ],
+              [
+                "c: th",
+                4.14
+              ],
+              [
+                "c: a ",
+                4.12
+              ],
+              [
+                "w:this work",
+                3.87
+              ],
+              [
+                "c:the",
+                3.71
+              ],
+              [
+                "c: the",
+                3.66
+              ],
+              [
+                "w:and is",
+                3.55
+              ],
+              [
+                "w:is based",
+                3.48
+              ]
+            ],
+            "human": [
+              [
+                "c:., ",
+                -17.9
+              ],
+              [
+                "c:;, ",
+                -10.74
+              ],
+              [
+                "w:references",
+                -9.94
+              ],
+              [
+                "c:.;,",
+                -9.2
+              ],
+              [
+                "c:.;, ",
+                -9.2
+              ],
+              [
+                "w:at",
+                -6.66
+              ],
+              [
+                "w:we",
+                -6.38
+              ],
+              [
+                "c:s., ",
+                -5.58
+              ],
+              [
+                "c:e., ",
+                -5.53
+              ],
+              [
+                "w:so",
+                -5.48
+              ],
+              [
+                "c:e.,",
+                -5.31
+              ],
+              [
+                "w:are",
+                -5.26
+              ],
+              [
+                "c:s.,",
+                -5.26
+              ],
+              [
+                "w:will",
+                -5.22
+              ],
+              [
+                "w:you",
+                -5.18
+              ]
+            ]
+          },
+          "training_row_ids_sha256": "9e85ebf1a2abf686734fdd8a0cd078c22f10c54b9f4046b82132c88aa850b651"
+        },
+        "unseen": {
+          "path": "models/strict/normalized_davinci_unseen.joblib",
+          "sha256": "72df36c643790784c5ae461dfe4a9c34fcff9d10d61a6fb1f9641d45fd4087e2",
+          "threshold_5fpr": 0.4751551587400718,
+          "top_features": {
+            "machine": [
+              [
+                "w:how to",
+                7.65
+              ],
+              [
+                "w:show that",
+                5.59
+              ],
+              [
+                "w:this work",
+                4.58
+              ],
+              [
+                "c: a ",
+                4.34
+              ],
+              [
+                "w:such as",
+                4.11
+              ],
+              [
+                "w:we show",
+                4.07
+              ],
+              [
+                "w:article",
+                3.95
+              ],
+              [
+                "w:important to",
+                3.91
+              ],
+              [
+                "w:we present",
+                3.75
+              ],
+              [
+                "w:that the",
+                3.58
+              ],
+              [
+                "w:and the",
+                3.58
+              ],
+              [
+                "w:the early",
+                3.53
+              ],
+              [
+                "w:in conclusion",
+                3.53
+              ],
+              [
+                "c: th",
+                3.43
+              ],
+              [
+                "c: the",
+                3.22
+              ]
+            ],
+            "human": [
+              [
+                "c:., ",
+                -16.95
+              ],
+              [
+                "c:;, ",
+                -10.42
+              ],
+              [
+                "w:references",
+                -9.94
+              ],
+              [
+                "c:.;,",
+                -8.82
+              ],
+              [
+                "c:.;, ",
+                -8.82
+              ],
+              [
+                "w:at",
+                -5.81
+              ],
+              [
+                "w:of",
+                -5.43
+              ],
+              [
+                "w:so",
+                -5.37
+              ],
+              [
+                "c:e., ",
+                -5.28
+              ],
+              [
+                "c:s., ",
+                -5.21
+              ],
+              [
+                "c:e.,",
+                -5.13
+              ],
+              [
+                "w:we",
+                -5.08
+              ],
+              [
+                "c:s.,",
+                -5.0
+              ],
+              [
+                "w:in",
+                -4.9
+              ],
+              [
+                "w:there",
+                -4.75
+              ]
+            ]
+          },
+          "training_row_ids_sha256": "0de04cc4703a729cd19bbada9d89f613b28857b5b0414691ae14c8d0d49431d3"
+        }
+      }
+    },
+    {
+      "formatting": "normalized",
+      "held_out": "cohere",
+      "source_generators": [
+        "chatgpt",
+        "davinci",
+        "dolly"
+      ],
+      "chosen_C": 10.0,
+      "C_search_source_macro_auroc": {
+        "0.3": 0.960064863263363,
+        "1.0": 0.9703962568837152,
+        "3.0": 0.9747320355477065,
+        "10.0": 0.9764497058265706
+      },
+      "n_train_seen": 16776,
+      "n_train_unseen": 16776,
+      "train_class_counts": {
+        "1": 8388,
+        "0": 8388
+      },
+      "tuning_generators": [
+        "chatgpt",
+        "davinci",
+        "dolly",
+        "human"
+      ],
+      "models": {
+        "seen": {
+          "path": "models/strict/normalized_cohere_seen.joblib",
+          "sha256": "535ca016d7ff2f213d694ae3415cd4cf6f6790382011046362c12cf2c89e9c87",
+          "threshold_5fpr": 0.5373457202246567,
+          "top_features": {
+            "machine": [
+              [
+                "w:how to",
+                8.09
+              ],
+              [
+                "w:article",
+                6.09
+              ],
+              [
+                "w:this article",
+                6.0
+              ],
+              [
+                "w:additionally",
+                5.88
+              ],
+              [
+                "w:such as",
+                5.29
+              ],
+              [
+                "w:show that",
+                4.53
+              ],
+              [
+                "w:important to",
+                4.53
+              ],
+              [
+                "w:this study",
+                4.39
+              ],
+              [
+                "c: th",
+                4.14
+              ],
+              [
+                "c: a ",
+                4.12
+              ],
+              [
+                "w:this work",
+                3.87
+              ],
+              [
+                "c:the",
+                3.71
+              ],
+              [
+                "c: the",
+                3.66
+              ],
+              [
+                "w:and is",
+                3.55
+              ],
+              [
+                "w:is based",
+                3.48
+              ]
+            ],
+            "human": [
+              [
+                "c:., ",
+                -17.9
+              ],
+              [
+                "c:;, ",
+                -10.74
+              ],
+              [
+                "w:references",
+                -9.94
+              ],
+              [
+                "c:.;,",
+                -9.2
+              ],
+              [
+                "c:.;, ",
+                -9.2
+              ],
+              [
+                "w:at",
+                -6.66
+              ],
+              [
+                "w:we",
+                -6.38
+              ],
+              [
+                "c:s., ",
+                -5.58
+              ],
+              [
+                "c:e., ",
+                -5.53
+              ],
+              [
+                "w:so",
+                -5.48
+              ],
+              [
+                "c:e.,",
+                -5.31
+              ],
+              [
+                "w:are",
+                -5.26
+              ],
+              [
+                "c:s.,",
+                -5.26
+              ],
+              [
+                "w:will",
+                -5.22
+              ],
+              [
+                "w:you",
+                -5.18
+              ]
+            ]
+          },
+          "training_row_ids_sha256": "9e85ebf1a2abf686734fdd8a0cd078c22f10c54b9f4046b82132c88aa850b651"
+        },
+        "unseen": {
+          "path": "models/strict/normalized_cohere_unseen.joblib",
+          "sha256": "8875fbeb0b56d21d4efedcd00b2b9ce1dc2569c720f1edef1c7a67ec7ddf6dd3",
+          "threshold_5fpr": 0.5298730410800748,
+          "top_features": {
+            "machine": [
+              [
+                "w:article",
+                6.92
+              ],
+              [
+                "w:how to",
+                6.6
+              ],
+              [
+                "w:this article",
+                6.22
+              ],
+              [
+                "w:such as",
+                5.82
+              ],
+              [
+                "w:additionally",
+                5.8
+              ],
+              [
+                "w:this work",
+                4.86
+              ],
+              [
+                "w:this study",
+                4.69
+              ],
+              [
+                "w:this paper",
+                4.39
+              ],
+              [
+                "w:important to",
+                4.09
+              ],
+              [
+                "w:work we",
+                3.84
+              ],
+              [
+                "w:overall",
+                3.46
+              ],
+              [
+                "w:in conclusion",
+                3.45
+              ],
+              [
+                "w:examines",
+                3.38
+              ],
+              [
+                "w:known for",
+                3.36
+              ],
+              [
+                "w:data from",
+                3.29
+              ]
+            ],
+            "human": [
+              [
+                "c:., ",
+                -17.75
+              ],
+              [
+                "c:;, ",
+                -11.18
+              ],
+              [
+                "c:.;,",
+                -9.52
+              ],
+              [
+                "c:.;, ",
+                -9.52
+              ],
+              [
+                "w:references",
+                -9.23
+              ],
+              [
+                "w:we",
+                -7.28
+              ],
+              [
+                "w:at",
+                -6.17
+              ],
+              [
+                "w:are",
+                -5.69
+              ],
+              [
+                "w:in",
+                -5.58
+              ],
+              [
+                "c:s., ",
+                -5.53
+              ],
+              [
+                "c:e., ",
+                -5.49
+              ],
+              [
+                "w:you",
+                -5.42
+              ],
+              [
+                "w:will",
+                -5.29
+              ],
+              [
+                "w:so",
+                -5.27
+              ],
+              [
+                "c:e.,",
+                -5.23
+              ]
+            ]
+          },
+          "training_row_ids_sha256": "d19192aa29c241856f7f43c87c1056223c77b00e6ffc0e4bb96f7741d1431031"
+        }
+      }
+    },
+    {
+      "formatting": "normalized",
+      "held_out": "dolly",
+      "source_generators": [
+        "chatgpt",
+        "davinci",
+        "cohere"
+      ],
+      "chosen_C": 10.0,
+      "C_search_source_macro_auroc": {
+        "0.3": 0.9779291565462218,
+        "1.0": 0.9851828417891711,
+        "3.0": 0.9879116770105186,
+        "10.0": 0.9890257354399455
+      },
+      "n_train_seen": 16776,
+      "n_train_unseen": 16776,
+      "train_class_counts": {
+        "1": 8388,
+        "0": 8388
+      },
+      "tuning_generators": [
+        "chatgpt",
+        "cohere",
+        "davinci",
+        "human"
+      ],
+      "models": {
+        "seen": {
+          "path": "models/strict/normalized_dolly_seen.joblib",
+          "sha256": "535ca016d7ff2f213d694ae3415cd4cf6f6790382011046362c12cf2c89e9c87",
+          "threshold_5fpr": 0.5373457202246567,
+          "top_features": {
+            "machine": [
+              [
+                "w:how to",
+                8.09
+              ],
+              [
+                "w:article",
+                6.09
+              ],
+              [
+                "w:this article",
+                6.0
+              ],
+              [
+                "w:additionally",
+                5.88
+              ],
+              [
+                "w:such as",
+                5.29
+              ],
+              [
+                "w:show that",
+                4.53
+              ],
+              [
+                "w:important to",
+                4.53
+              ],
+              [
+                "w:this study",
+                4.39
+              ],
+              [
+                "c: th",
+                4.14
+              ],
+              [
+                "c: a ",
+                4.12
+              ],
+              [
+                "w:this work",
+                3.87
+              ],
+              [
+                "c:the",
+                3.71
+              ],
+              [
+                "c: the",
+                3.66
+              ],
+              [
+                "w:and is",
+                3.55
+              ],
+              [
+                "w:is based",
+                3.48
+              ]
+            ],
+            "human": [
+              [
+                "c:., ",
+                -17.9
+              ],
+              [
+                "c:;, ",
+                -10.74
+              ],
+              [
+                "w:references",
+                -9.94
+              ],
+              [
+                "c:.;,",
+                -9.2
+              ],
+              [
+                "c:.;, ",
+                -9.2
+              ],
+              [
+                "w:at",
+                -6.66
+              ],
+              [
+                "w:we",
+                -6.38
+              ],
+              [
+                "c:s., ",
+                -5.58
+              ],
+              [
+                "c:e., ",
+                -5.53
+              ],
+              [
+                "w:so",
+                -5.48
+              ],
+              [
+                "c:e.,",
+                -5.31
+              ],
+              [
+                "w:are",
+                -5.26
+              ],
+              [
+                "c:s.,",
+                -5.26
+              ],
+              [
+                "w:will",
+                -5.22
+              ],
+              [
+                "w:you",
+                -5.18
+              ]
+            ]
+          },
+          "training_row_ids_sha256": "9e85ebf1a2abf686734fdd8a0cd078c22f10c54b9f4046b82132c88aa850b651"
+        },
+        "unseen": {
+          "path": "models/strict/normalized_dolly_unseen.joblib",
+          "sha256": "e80e479f92630b10a1c9ecab319d7394b98929c5130b3219258d1fd8e44e73b0",
+          "threshold_5fpr": 0.4121548268014405,
+          "top_features": {
+            "machine": [
+              [
+                "w:how to",
+                8.4
+              ],
+              [
+                "w:this article",
+                6.57
+              ],
+              [
+                "w:additionally",
+                6.39
+              ],
+              [
+                "w:such as",
+                5.97
+              ],
+              [
+                "w:article",
+                5.35
+              ],
+              [
+                "c: th",
+                4.93
+              ],
+              [
+                "w:important to",
+                4.88
+              ],
+              [
+                "w:this study",
+                4.8
+              ],
+              [
+                "c:the",
+                4.39
+              ],
+              [
+                "c: a ",
+                4.35
+              ],
+              [
+                "c: the",
+                4.34
+              ],
+              [
+                "w:and the",
+                4.12
+              ],
+              [
+                "w:in conclusion",
+                4.05
+              ],
+              [
+                "c:he ",
+                4.01
+              ],
+              [
+                "w:examines",
+                4.01
+              ]
+            ],
+            "human": [
+              [
+                "c:., ",
+                -16.97
+              ],
+              [
+                "w:references",
+                -9.68
+              ],
+              [
+                "c:;, ",
+                -8.12
+              ],
+              [
+                "w:at",
+                -7.16
+              ],
+              [
+                "c:.;, ",
+                -6.97
+              ],
+              [
+                "c:.;,",
+                -6.97
+              ],
+              [
+                "c:s., ",
+                -6.11
+              ],
+              [
+                "c:e., ",
+                -6.02
+              ],
+              [
+                "c:s.,",
+                -5.88
+              ],
+              [
+                "c:e.,",
+                -5.85
+              ],
+              [
+                "w:are",
+                -5.22
+              ],
+              [
+                "w:you",
+                -4.96
+              ],
+              [
+                "w:so",
+                -4.91
+              ],
+              [
+                "w:but",
+                -4.8
+              ],
+              [
+                "c:), ",
+                -4.7
+              ]
+            ]
+          },
+          "training_row_ids_sha256": "b58d3c58a1e4534e1c767e4fa35cf8652c6e5b124754952d89c36091fc99f986"
+        }
+      }
+    }
+  ]
+}

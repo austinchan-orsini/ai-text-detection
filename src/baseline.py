@@ -11,6 +11,7 @@ Usage:
     python src/baseline.py --data data/m4_subset.parquet --out results/
 """
 import argparse
+import copy
 import json
 from pathlib import Path
 
@@ -78,16 +79,26 @@ def main(args):
     # 1) choose C on validation (seen setting, all val data)
     tr = balanced_train(df, GENS, args.seed)
     c_scores = {}
+    m = TfidfLR(seed=args.seed)
+    print("Vectorizing seen training and validation passages...", flush=True)
+    x_train = m._x(tr.text.tolist(), fit=True)
+    x_val = m._x(val.text.tolist())
+    best_clf = None
     for C in [0.3, 1.0, 3.0, 10.0]:
-        m = TfidfLR(C, args.seed).fit(tr.text.tolist(), tr.label.values)
-        c_scores[C] = all_metrics(val.label.values, m.score(val.text.tolist()))["auroc"]
+        m.clf.set_params(C=C)
+        m.clf.fit(x_train, tr.label.values)
+        c_scores[C] = all_metrics(val.label.values, m.clf.predict_proba(x_val)[:, 1])["auroc"]
+        if best_clf is None or c_scores[C] > max(v for k, v in c_scores.items() if k != C):
+            best_clf = copy.deepcopy(m.clf)
         print(f"C={C}: val AUROC={c_scores[C]:.4f}")
     C = max(c_scores, key=c_scores.get)
     print("chosen C =", C)
 
     # 2) seen-generator model
-    seen = TfidfLR(C, args.seed).fit(tr.text.tolist(), tr.label.values)
-    val = val.assign(score_seen=seen.score(val.text.tolist()))
+    seen = m
+    seen.clf = best_clf
+    val = val.assign(score_seen=seen.clf.predict_proba(x_val)[:, 1])
+    del x_train, x_val
 
     rows, per_domain, examples = [], [], {}
     for g in GENS:

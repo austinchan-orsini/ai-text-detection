@@ -205,6 +205,17 @@ cython_debug/
 # Temporary file for partial code execution
 tempCodeRunnerFile.py
 
+# Downloaded data and local experiment artifacts
+M4/
+data/
+models/
+*.parquet
+.DS_Store
+presentation/
+src/build_presentation_brief.py
+results/local_*/
+results/strict_validation/progress.json
+
 # Ruff stuff:
 .ruff_cache/
 
