@@ -218,3 +218,18 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local project reference documents
+references/
+
+# Downloaded source data and generated dataset (rebuild using README commands)
+/M4/
+/data/
+
+# Local macOS metadata and additional checkouts
+.DS_Store
+/.worktrees/
+
+# Shared trained models belong in version control
+!/models/
+!/models/**
