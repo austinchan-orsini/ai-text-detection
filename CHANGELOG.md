@@ -61,11 +61,52 @@ presentation, optional DistilBERT, then frozen final test evaluation.
 - User requested no further slide creation and a walkthrough of implemented
   work. Stopped presentation work and discarded unsaved Canva edits.
 
-### 4–5. Not started
+### 3 (resumed). Presentation, completed later the same day
 
-- DistilBERT has not been implemented or trained.
-- No final method freeze or test evaluation has run. Saved validation models
-  and thresholds are available for that next stage. Test results remain unseen.
+- Built a 14-slide deck from saved outputs only (validation and final test).
+  Team names are a `[Team names]` placeholder on the cover. Team review is
+  still required before presenting.
+
+### Environment rebuild for steps 4–5
+
+- New machine: Python 3.11.9 venv from `requirements-lock.txt`, plus CUDA
+  PyTorch and transformers (versions appended to the lock file).
+- Re-cloned M4 at `628bf0f`; the rebuilt `data/m4_subset.parquet` has the
+  recorded SHA-256 (`df0b23cb…`), so the data is byte-identical.
+- Reran the strict TF-IDF validation into `results/local_strict_validation`
+  (needed to regenerate the git-ignored models). Verifier passed. AUROC
+  matches the checked-in Python 3.13 run to four decimals; TPR at 5% FPR
+  differs by at most 0.006 because threshold-based metrics are sensitive to
+  tiny numerical differences. Small tables copied to
+  `results/strict_validation_rerun/`. These rerun models are the frozen ones.
+
+### 4. DistilBERT, completed
+
+- Added `src/distilbert.py`: `distilbert-base-uncased`, fixed recipe (2 epochs,
+  lr 2e-5, batch 16, max 256 tokens, fp16), normalized text only, never tuned
+  on validation. Uses the identical training rows and evaluation passages as
+  the strict TF-IDF protocol. Resumes finished models after an interruption.
+- Validation gaps (seen − unseen AUROC): ChatGPT 0.004, Cohere 0.015, Davinci
+  0.025, Dolly 0.045. All bootstrap intervals exclude zero. Unseen AUROC beats
+  TF-IDF for Cohere (0.977 vs 0.931) and Davinci (0.959 vs 0.939).
+- Outputs: `results/distilbert_validation/`.
+
+### 5. Freeze and final test evaluation, completed
+
+- Added `src/freeze.py`, which writes `results/final_test/frozen_method.json`
+  with model hashes, validation 5% FPR thresholds and the analysis plan
+  (primary: TF-IDF + LR on normalized text). SHA-256 `02171e0a…`.
+- Added `src/test_evaluation.py`, which checks every hash against the record,
+  scores the test split once, and refuses a second run. Ran once on
+  2026-12-08 01:30 UTC; `test_manifest.json` records the freeze hash.
+- Primary test gaps: ChatGPT 0.006, Cohere 0.057, Davinci 0.039, Dolly 0.046,
+  all intervals excluding zero and within 0.005 of validation. DistilBERT:
+  0.004, 0.016, 0.026, 0.046. arXiv is the weakest domain for unseen
+  detection under both detectors (unseen AUROC about 0.76–0.81).
+- Frozen thresholds flagged 5.7–6.2% of test humans for TF-IDF and 3.9–5.2%
+  for DistilBERT (5% target).
+- Added `tests/test_single_use.py`; 9 tests pass.
+- Outputs: `results/final_test/` (passage predictions stay local).
 
 ### AI assistance
 
@@ -81,4 +122,11 @@ must review the code, analysis and slides before submission.
 - Excluded presentation files and their generator, downloaded and prepared
   data, fitted models, passage predictions and local rerun directories.
 - Staged the experiment code, tests, dependency versions, small result tables,
-  audit records and documentation. No commit or push was requested.
+  audit records and documentation. (This handoff was later committed as
+  `ae1953c`.) The steps 4–5 work above is not yet committed.
+
+### AI assistance, steps 4–5
+
+Claude Code rebuilt the environment, implemented and ran DistilBERT, the
+freeze and the test evaluation, updated these docs and built the slides.
+Team members must review the code, results and slides before submission.

@@ -3,7 +3,7 @@ CSCI3345 final project: Do AI-text detectors generalize to unseen generators?
 
 ## Set up the environment
 
-The December experiments used Python 3.13.4. Install the recorded package versions:
+The December 7 validation experiments used Python 3.13.4; the DistilBERT and final test run used Python 3.11.9. Install the recorded package versions:
 
 ```sh
 python3 -m venv .venv
@@ -65,5 +65,35 @@ verifier needs those local artifacts; cloning the repository alone does not
 provide them. Versions are in `requirements-lock.txt`, and changes are recorded
 in [CHANGELOG.md](CHANGELOG.md).
 
-All reported experiments use validation data. DistilBERT and final test
-evaluation have not run. Keep the test split unused until the method is frozen.
+## DistilBERT, freeze and final test
+
+DistilBERT needs a CUDA build of PyTorch and `transformers` (versions at the end
+of `requirements-lock.txt`). It reuses the strict protocol's training rows and
+evaluation passages with a fixed recipe, and resumes finished models if
+interrupted.
+
+```sh
+python src/distilbert.py --data data/m4_subset.parquet --out results/distilbert_validation --models models/distilbert --seed 42
+python src/uncertainty.py --predictions results/distilbert_validation/validation_predictions.parquet --out results/distilbert_validation/validation_confidence_intervals.csv --bootstrap 1000 --seed 42
+python src/freeze.py --tfidf results/local_strict_validation --distilbert results/distilbert_validation --out results/final_test/frozen_method.json
+python src/test_evaluation.py --freeze results/final_test/frozen_method.json --out results/final_test --bootstrap 1000 --seed 42
+```
+
+`src/freeze.py` writes the frozen method record (model hashes, validation
+thresholds, analysis plan). `src/test_evaluation.py` checks every hash against
+it and refuses to run twice. **The test evaluation has run once (December 7)**;
+its outputs are in `results/final_test/`. Do not rerun it or change the method
+and re-evaluate: that would invalidate the test results.
+
+Final test, seen − unseen AUROC (95% paired prompt-group bootstrap CI):
+
+| Generator | TF-IDF + LR, normalized (primary) | DistilBERT |
+|---|---|---|
+| ChatGPT | 0.006 (0.005–0.007) | 0.004 (0.003–0.006) |
+| Cohere | 0.057 (0.050–0.063) | 0.016 (0.013–0.018) |
+| Davinci | 0.039 (0.035–0.043) | 0.026 (0.022–0.030) |
+| Dolly | 0.046 (0.040–0.051) | 0.046 (0.041–0.052) |
+
+`results/strict_validation_rerun/` holds the Python 3.11 rerun of the strict
+TF-IDF validation whose models were frozen; it matches
+`results/strict_validation/` in AUROC to four decimals.
