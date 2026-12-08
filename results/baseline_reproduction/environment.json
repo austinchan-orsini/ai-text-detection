@@ -1,0 +1,45 @@
+{
+  "command": [
+    "/Users/dagana/Documents/csci3345/ai-text-detection/.venv/bin/python",
+    "src/reproduce_baseline.py",
+    "--data",
+    "data/m4_subset.parquet",
+    "--out",
+    "results/baseline_reproduction",
+    "--reference",
+    "results",
+    "--seed",
+    "42"
+  ],
+  "python": "3.13.4 (main, Jun  9 2025, 12:22:50) [Clang 17.0.0 (clang-1700.0.13.5)]",
+  "platform": "macOS-15.7.7-arm64-arm-64bit-Mach-O",
+  "packages": {
+    "pandas": "2.3.2",
+    "numpy": "2.3.3",
+    "scipy": "1.15.3",
+    "scikit-learn": "1.8.0",
+    "pyarrow": "26.0.1"
+  },
+  "revision": "6fe116426d9a71aae18c27d44496d39dcfbb1de6",
+  "git_status": " M PROJECT_ROADMAP.md\n?? PROGRESS.md\n?? src/reproduce_baseline.py\n",
+  "source_sha256": {
+    "/Users/dagana/Documents/csci3345/ai-text-detection/src/reproduce_baseline.py": "28014b9a585e07f64af78130e89b78efbd6a56df409770e84b3389430633480c",
+    "/Users/dagana/Documents/csci3345/ai-text-detection/src/baseline.py": "3f209cafc7f477079e1942a4a3bffa9e51200231faf6222898b1570c5f412750",
+    "/Users/dagana/Documents/csci3345/ai-text-detection/src/metrics.py": "112b783268079e932dd1c4d6772063b355605858ecb8575e6a2ea2b64351e78a"
+  },
+  "dataset_sha256": "df0b23cbf85a60f4693f475daee544681ebb4d5f224c0555ff6281bf5183536d",
+  "reference_sha256": {
+    "baseline_results.csv": "38cab39a5dd57a9e173c49379e0b66ac8800804fea493bd0c6bb44fb7732c8a0",
+    "baseline_per_domain.csv": "1297b67e1cb1c4ad978998bdfb03ffd8712b272cb46cfbc9dea06869c3057980",
+    "baseline_extras.json": "00b69819382495a1ad43f49cc5d84a661eabb6f57485b7acf32d63a6c49b9554"
+  },
+  "seed": 42,
+  "split": "val",
+  "threshold": 0.5,
+  "limitations": [
+    "Original all-generator validation tuning is retained.",
+    "Original training counts differ by one passage.",
+    "Punctuation-spacing artifacts are not cleaned.",
+    "No test performance evaluation."
+  ]
+}

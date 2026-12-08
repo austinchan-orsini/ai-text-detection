@@ -1,0 +1,72 @@
+[
+  {
+    "file": "baseline_results.csv",
+    "field": "n_eval",
+    "max_absolute_difference": 0.0
+  },
+  {
+    "file": "baseline_results.csv",
+    "field": "n_train_seen",
+    "max_absolute_difference": 0.0
+  },
+  {
+    "file": "baseline_results.csv",
+    "field": "n_train_unseen",
+    "max_absolute_difference": 0.0
+  },
+  {
+    "file": "baseline_results.csv",
+    "field": "seen_auroc",
+    "max_absolute_difference": 5.296528261045097e-05
+  },
+  {
+    "file": "baseline_results.csv",
+    "field": "seen_tpr_at_5fpr",
+    "max_absolute_difference": 0.0027835768963115903
+  },
+  {
+    "file": "baseline_results.csv",
+    "field": "seen_acc",
+    "max_absolute_difference": 0.0016675931072818173
+  },
+  {
+    "file": "baseline_results.csv",
+    "field": "seen_f1",
+    "max_absolute_difference": 0.0016109405726415504
+  },
+  {
+    "file": "baseline_results.csv",
+    "field": "unseen_auroc",
+    "max_absolute_difference": 0.0001658547900718066
+  },
+  {
+    "file": "baseline_results.csv",
+    "field": "unseen_tpr_at_5fpr",
+    "max_absolute_difference": 0.006111111111111067
+  },
+  {
+    "file": "baseline_results.csv",
+    "field": "unseen_acc",
+    "max_absolute_difference": 0.0016675931072817063
+  },
+  {
+    "file": "baseline_results.csv",
+    "field": "unseen_f1",
+    "max_absolute_difference": 0.0016081345698416571
+  },
+  {
+    "file": "baseline_results.csv",
+    "field": "gap_auroc",
+    "max_absolute_difference": 0.0002188200726822992
+  },
+  {
+    "file": "baseline_per_domain.csv",
+    "field": "seen_auroc",
+    "max_absolute_difference": 0.00016844072788146924
+  },
+  {
+    "file": "baseline_per_domain.csv",
+    "field": "unseen_auroc",
+    "max_absolute_difference": 0.0004401193212382193
+  }
+]

@@ -53,6 +53,8 @@ The course overview is the authority for submission requirements. The other team
 
 ## Task 2: Explain the restored baseline
 
+**Status:** Walkthrough recorded in `PROGRESS.md`; team review and acceptance pending. TA checkpoint feedback is also recorded there.
+
 **Dependencies:** Task 1.
 
 **Inputs:** `src/prepare_data.py`, `src/baseline.py`, `src/metrics.py`, and `README.md`.
@@ -70,6 +72,8 @@ The course overview is the authority for submission requirements. The other team
 **Acceptance / decision gate:** The team can explain the existing experiment and agrees on what needs correction before implementation.
 
 ## Task 3: Reproduce the original baseline
+
+**Status:** Run and verification completed on December 8, 2026; team review pending. See `PROGRESS.md` and `results/baseline_reproduction/REPORT.md`. Original outputs are preserved. Small numerical differences are documented; the original environment is unknown.
 
 **Dependencies:** Task 2.
 
@@ -98,6 +102,8 @@ The course overview is the authority for submission requirements. The other team
 5. Fit vectorizers only on the relevant training texts. Preserve passage-group boundaries in any additional tuning split.
 6. Save enough information to trace each result: configuration, seed, selected parameters, training/evaluation row identities, predictions, and commands.
 7. Define any threshold calibration using validation data only. Keep the 0.5 confusion matrix threshold distinct from a threshold calibrated for a target false-positive rate.
+8. Address the TA's punctuation-spacing shortcut feedback before main comparisons. Document the exact artifact and deterministic cleanup rule using training and validation evidence. Apply the rule equally to human and AI passages, preserve the original dataset and split assignments, and write a separate cleaned version. Check for duplicate texts introduced by cleanup, including across splits, and resolve collisions under a documented policy before evaluation.
+9. Extend the `C` candidate grid above 10, which was the original grid boundary. Agree on the candidates before running the controlled comparisons and retain source-only selection for each target generator.
 
 **Deliverables:** Agreed protocol, implementation, and a small validation run demonstrating the exclusions, equal sample sizes, and matched evaluation rows.
 
@@ -122,6 +128,7 @@ The course overview is the authority for submission requirements. The other team
 3. Report precision, recall, F1, and confusion matrices at the documented threshold. State the evaluated class distribution.
 4. If reporting detection at a target false-positive rate, document calibration and distinguish the target rate from the observed evaluation rate.
 5. Record all planned configurations, including unsuccessful runs, without selecting only favorable results.
+6. Rerun the TF-IDF baseline on the cleaned data. Any optional DistilBERT comparison must use the same cleaned passages, splits, evaluation populations, and held-out-generator exclusions. Preserve the unchanged Task 3 reproduction separately.
 
 **Deliverables:** Validation summary table, per-row predictions, configuration records, confusion matrices, and a plot comparing seen/unseen AUROC by generator.
 
@@ -137,7 +144,7 @@ The course overview is the authority for submission requirements. The other team
 2. Inspect a small set of false positives and false negatives from validation data. Explain what is observed without claiming to know the model's reasoning.
 3. Examine length and formatting as possible detection cues. Treat any additional experiment as a separately documented extension; do not silently change the main protocol.
 4. Explain what the word/character ablation says about transfer.
-5. If time permits, estimate uncertainty in the main AUROC gaps using paired resampling by passage group. Resample the same groups for both models and document the procedure.
+5. Address the TA's uncertainty feedback with confidence intervals for the main AUROC gaps and reported generator/domain comparisons using paired resampling by passage group. Resample the same groups for both models. Specify the confidence level, replicate count, seed, and handling of single-class replicates before running the analysis. Report subgroup passage and group counts. Explain that prediction-based bootstrap intervals measure evaluation-sample variability conditional on fitted models, not retraining variability.
 
 **Deliverables:** Domain results, selected error examples, interpretation of the ablation, and limitations suitable for the report.
 
@@ -212,6 +219,8 @@ The presentation is scheduled separately for December 8 or 10. Adapt preparation
 
 Required finish: a reproducible TF-IDF baseline, fair seen/unseen comparison, word/character ablation, error analysis, final evaluation, and complete submission.
 
-Optional after that: uncertainty estimates beyond the core analysis, additional seeds, formatting ablations, or a BERT comparison. Do not add neural models at the expense of controlled evaluation or the report.
+The TA's feedback adds punctuation-spacing cleanup, a search above `C = 10`, and uncertainty estimates for the reported comparisons to the planned core work. See `PROGRESS.md` for the feedback and unresolved cleanup details.
 
-**Immediate next task:** Task 2, explain the restored baseline. Do not start training until that walkthrough is reviewed.
+Optional after that: additional seeds, further formatting ablations, or a DistilBERT comparison. Do not add neural models at the expense of controlled evaluation or the report.
+
+**Immediate next task:** Review the Task 3 reproduction, then agree on the Task 4 controlled protocol before implementation or further training.

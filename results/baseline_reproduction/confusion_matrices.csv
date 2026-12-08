@@ -1,0 +1,9 @@
+generator,setting,threshold,n_eval,tn,fp,fn,tp
+chatgpt,seen,0.5,3598,1694,106,23,1775
+chatgpt,unseen,0.5,3598,1670,130,56,1742
+davinci,seen,0.5,3600,1694,106,174,1626
+davinci,unseen,0.5,3600,1716,84,491,1309
+cohere,seen,0.5,3237,1694,106,95,1342
+cohere,unseen,0.5,3237,1696,104,404,1033
+dolly,seen,0.5,3548,1694,106,346,1402
+dolly,unseen,0.5,3548,1735,65,741,1007
