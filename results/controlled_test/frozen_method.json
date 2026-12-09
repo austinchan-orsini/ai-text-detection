@@ -1,0 +1,207 @@
+{
+  "frozen_at": "2026-12-09T17:18:58+00:00",
+  "validation_run": "results\\controlled_validation",
+  "validation_manifest_sha256": "179b9c3f848c93a4ff51180025277ac8143393d9a0401120bc1f87ccb9b87d26",
+  "cleaned": "data\\m4_subset_cleaned.parquet",
+  "cleaned_sha256": "7f7980035b79d596710d9b9f0206b5a6733e2d95e307995757038f7d618ec5ff",
+  "seed": 42,
+  "analysis_plan": {
+    "primary": "combined word + char TF-IDF + LR on cleaned text: seen \u2212 unseen test AUROC gap per generator",
+    "secondary": [
+      "word-only TF-IDF + LR",
+      "char-only TF-IDF + LR"
+    ],
+    "metrics": [
+      "AUROC",
+      "TPR at 5% FPR (ROC-based)",
+      "accuracy, F1, precision, recall and confusion matrix at 0.5",
+      "TPR and observed FPR at the frozen validation 5% FPR threshold"
+    ],
+    "uncertainty": "paired passage-group bootstrap, 95% percentile, 1000 replicates, seed 42, conditional on fitted models",
+    "evaluation_sets": "test humans plus test passages of the held-out generator, identical for seen/unseen and all feature sets",
+    "single_use": "run once; no model, threshold or preprocessing changes afterwards",
+    "prior_test_use": "an earlier pipeline (main, commit 8030282) was evaluated on this test split on 2026-12-08"
+  },
+  "folds": [
+    {
+      "features": "word",
+      "held_out": "chatgpt",
+      "chosen_C": 100.0,
+      "seen_model": {
+        "path": "models\\controlled\\word_chatgpt_seen.joblib",
+        "sha256": "33dbd91b028dc09fe295a1196f1ce9093221d436c912a122a9792a89908005c9",
+        "threshold_5fpr": 0.6230065910794309
+      },
+      "unseen_model": {
+        "path": "models\\controlled\\word_chatgpt_unseen.joblib",
+        "sha256": "1457a684e83cb6c53319f31840bd1062306496cb675144ca572af06a36b3763d",
+        "threshold_5fpr": 0.6764244453083248
+      }
+    },
+    {
+      "features": "word",
+      "held_out": "davinci",
+      "chosen_C": 100.0,
+      "seen_model": {
+        "path": "models\\controlled\\word_davinci_seen.joblib",
+        "sha256": "33dbd91b028dc09fe295a1196f1ce9093221d436c912a122a9792a89908005c9",
+        "threshold_5fpr": 0.6230065910794309
+      },
+      "unseen_model": {
+        "path": "models\\controlled\\word_davinci_unseen.joblib",
+        "sha256": "ed871296d9d6e4c64b5bd8d53914ff36db7b08a8d09294e16d16067fd9bb679d",
+        "threshold_5fpr": 0.5589512860960638
+      }
+    },
+    {
+      "features": "word",
+      "held_out": "cohere",
+      "chosen_C": 100.0,
+      "seen_model": {
+        "path": "models\\controlled\\word_cohere_seen.joblib",
+        "sha256": "33dbd91b028dc09fe295a1196f1ce9093221d436c912a122a9792a89908005c9",
+        "threshold_5fpr": 0.6230065910794309
+      },
+      "unseen_model": {
+        "path": "models\\controlled\\word_cohere_unseen.joblib",
+        "sha256": "158e328037fe2f314bc9a003e3bd2cc063e45e5bd116c40283970029cabf8fac",
+        "threshold_5fpr": 0.6122702148144518
+      }
+    },
+    {
+      "features": "word",
+      "held_out": "dolly",
+      "chosen_C": 100.0,
+      "seen_model": {
+        "path": "models\\controlled\\word_dolly_seen.joblib",
+        "sha256": "33dbd91b028dc09fe295a1196f1ce9093221d436c912a122a9792a89908005c9",
+        "threshold_5fpr": 0.6230065910794309
+      },
+      "unseen_model": {
+        "path": "models\\controlled\\word_dolly_unseen.joblib",
+        "sha256": "ec2951936f796a6c24e08b8937b02d4a8a7d865b54e2d36cd3ea63991a416aa7",
+        "threshold_5fpr": 0.43989636417807354
+      }
+    },
+    {
+      "features": "char",
+      "held_out": "chatgpt",
+      "chosen_C": 10.0,
+      "seen_model": {
+        "path": "models\\controlled\\char_chatgpt_seen.joblib",
+        "sha256": "66f413d58b29873f34da3a77e8d301afa46f51f43d8e34504c2b86bc3bb861d5",
+        "threshold_5fpr": 0.5867228534648534
+      },
+      "unseen_model": {
+        "path": "models\\controlled\\char_chatgpt_unseen.joblib",
+        "sha256": "fa457ec72e186496540e95c0e19521fa6afdea4f6f1e60070e15fdffa0b36080",
+        "threshold_5fpr": 0.6130976691011331
+      }
+    },
+    {
+      "features": "char",
+      "held_out": "davinci",
+      "chosen_C": 10.0,
+      "seen_model": {
+        "path": "models\\controlled\\char_davinci_seen.joblib",
+        "sha256": "66f413d58b29873f34da3a77e8d301afa46f51f43d8e34504c2b86bc3bb861d5",
+        "threshold_5fpr": 0.5867228534648534
+      },
+      "unseen_model": {
+        "path": "models\\controlled\\char_davinci_unseen.joblib",
+        "sha256": "1a4b2f588fbd54b66008f281eb2780af9de9e98728ff2069cd81d5398cc700c2",
+        "threshold_5fpr": 0.5421146705617962
+      }
+    },
+    {
+      "features": "char",
+      "held_out": "cohere",
+      "chosen_C": 10.0,
+      "seen_model": {
+        "path": "models\\controlled\\char_cohere_seen.joblib",
+        "sha256": "66f413d58b29873f34da3a77e8d301afa46f51f43d8e34504c2b86bc3bb861d5",
+        "threshold_5fpr": 0.5867228534648534
+      },
+      "unseen_model": {
+        "path": "models\\controlled\\char_cohere_unseen.joblib",
+        "sha256": "5f37d993b6e76cc366bafacb998594c806232cd35cf0b40922a4a44fd7399d02",
+        "threshold_5fpr": 0.586913745010117
+      }
+    },
+    {
+      "features": "char",
+      "held_out": "dolly",
+      "chosen_C": 30.0,
+      "seen_model": {
+        "path": "models\\controlled\\char_dolly_seen.joblib",
+        "sha256": "10692845faf142632cef7eb59158c0a9de518061fc68ccb42364a018b4d5fe60",
+        "threshold_5fpr": 0.6106719433878633
+      },
+      "unseen_model": {
+        "path": "models\\controlled\\char_dolly_unseen.joblib",
+        "sha256": "5d748e57e7e581b253fe2361d916efbb0f526a0c5e8797c3d0623afc0b9b5071",
+        "threshold_5fpr": 0.5147468164620924
+      }
+    },
+    {
+      "features": "combined",
+      "held_out": "chatgpt",
+      "chosen_C": 30.0,
+      "seen_model": {
+        "path": "models\\controlled\\combined_chatgpt_seen.joblib",
+        "sha256": "ac481271052d6a72bb10cabed7506b3ac2a55eab7d74933be9609cdefd2ec6e7",
+        "threshold_5fpr": 0.5538727753981734
+      },
+      "unseen_model": {
+        "path": "models\\controlled\\combined_chatgpt_unseen.joblib",
+        "sha256": "ddfd9f40ce5bc4393dba56f16f895afa6a8586dd02a8dedbf326dc15fc759dd5",
+        "threshold_5fpr": 0.6142509555310285
+      }
+    },
+    {
+      "features": "combined",
+      "held_out": "davinci",
+      "chosen_C": 100.0,
+      "seen_model": {
+        "path": "models\\controlled\\combined_davinci_seen.joblib",
+        "sha256": "7076cec9b41565b7e96e57042c6e0abaac0dfcf43245044d83954b30075ce656",
+        "threshold_5fpr": 0.5797867150390268
+      },
+      "unseen_model": {
+        "path": "models\\controlled\\combined_davinci_unseen.joblib",
+        "sha256": "9f276ed8a6b0c7199f2868ea95e78a2654f1c5ddfa8dd35730d84600034e7412",
+        "threshold_5fpr": 0.4718050287971428
+      }
+    },
+    {
+      "features": "combined",
+      "held_out": "cohere",
+      "chosen_C": 100.0,
+      "seen_model": {
+        "path": "models\\controlled\\combined_cohere_seen.joblib",
+        "sha256": "7076cec9b41565b7e96e57042c6e0abaac0dfcf43245044d83954b30075ce656",
+        "threshold_5fpr": 0.5797867150390268
+      },
+      "unseen_model": {
+        "path": "models\\controlled\\combined_cohere_unseen.joblib",
+        "sha256": "d267ba8874754719575ab019ddaba2a0bbb37b91159c5f8aaa678493d735e419",
+        "threshold_5fpr": 0.5655980430525167
+      }
+    },
+    {
+      "features": "combined",
+      "held_out": "dolly",
+      "chosen_C": 100.0,
+      "seen_model": {
+        "path": "models\\controlled\\combined_dolly_seen.joblib",
+        "sha256": "7076cec9b41565b7e96e57042c6e0abaac0dfcf43245044d83954b30075ce656",
+        "threshold_5fpr": 0.5797867150390268
+      },
+      "unseen_model": {
+        "path": "models\\controlled\\combined_dolly_unseen.joblib",
+        "sha256": "9145076e53e405546d1c5137315a9f3bd492ea7f5d2117e4d4e6ff418d73f6f8",
+        "threshold_5fpr": 0.35283225357748327
+      }
+    }
+  ]
+}
