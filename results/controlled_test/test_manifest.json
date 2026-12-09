@@ -1,0 +1,11 @@
+{
+  "freeze_record": "results\\controlled_test\\frozen_method.json",
+  "freeze_sha256": "1ef5b0996e24724a7cacd4b7cdb3c5d046d9ecd4bcf123ecbed62e04e725f56b",
+  "cleaned_sha256": "7f7980035b79d596710d9b9f0206b5a6733e2d95e307995757038f7d618ec5ff",
+  "test_rows": 8557,
+  "prediction_rows": 41862,
+  "bootstrap_samples": 1000,
+  "seed": 42,
+  "evaluated_at": "2026-12-09T17:25:56+00:00",
+  "prior_test_use": "an earlier pipeline (main, commit 8030282) was evaluated on this test split on 2026-12-08"
+}
