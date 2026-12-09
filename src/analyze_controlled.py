@@ -63,6 +63,36 @@ def fig_gap(res, path):
     plt.close(fig)
 
 
+def fig_confusion(res, path, feat="combined"):
+    """Threshold-0.5 confusion matrices: rows seen/unseen, columns generators."""
+    from matplotlib.colors import LinearSegmentedColormap
+    cmap = LinearSegmentedColormap.from_list("ink", ["#F7F6F1", "#2F6DB5"])
+    fig, axes = plt.subplots(2, 4, figsize=(14, 7))
+    for j, g in enumerate(ORDER):
+        r = res[(res.features == feat) & (res.generator == g)].iloc[0]
+        for i, s in enumerate(["seen", "unseen"]):
+            m = np.array([[r[f"{s}_tn"], r[f"{s}_fp"]], [r[f"{s}_fn"], r[f"{s}_tp"]]])
+            share = m / m.sum(axis=1, keepdims=True)
+            ax = axes[i, j]
+            ax.imshow(share, cmap=cmap, vmin=0, vmax=1)
+            for a in range(2):
+                for b in range(2):
+                    ax.text(b, a, f"{m[a, b]:,}\n{100 * share[a, b]:.0f}%", ha="center", va="center",
+                            fontsize=12, color="#F7F6F1" if share[a, b] > 0.6 else INK)
+            ax.set_xticks([0, 1], ["Human", "AI"])
+            ax.set_yticks([0, 1], ["Human", "AI"])
+            if i == 0:
+                ax.set_title(NAMES[g], fontsize=14, fontweight="bold")
+            if j == 0:
+                ax.set_ylabel(f"{s.capitalize()} model\nactual", fontsize=12)
+            if i == 1:
+                ax.set_xlabel("predicted", fontsize=11)
+    fig.suptitle(f"Confusion matrices, {feat} features, threshold 0.5 (validation; % of each actual row)", fontsize=13)
+    fig.tight_layout()
+    fig.savefig(path, dpi=200)
+    plt.close(fig)
+
+
 def confusion_md(res):
     lines = ["# Confusion matrices (combined features, threshold 0.5)", "",
              "Rows: actual label. Columns: predicted label. Human = 0, AI = 1. Validation split.", ""]
@@ -154,6 +184,7 @@ def main(args):
     val = pd.read_parquet(args.cleaned, filters=[("split", "==", "val")])
     fig_auroc(res, out / "figure_auroc.png")
     fig_gap(res, out / "figure_gap.png")
+    fig_confusion(res, out / "figure_confusion.png")
     (out / "confusion_matrices.md").write_text(confusion_md(res), encoding="utf-8")
     length = length_cue(val)
     length.to_csv(out / "length_cue.csv", index=False)
