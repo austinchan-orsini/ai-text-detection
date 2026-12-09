@@ -1,0 +1,10 @@
+{
+  "rows": 57213,
+  "changed_by_cleanup": 7896,
+  "changed_by_label": {
+    "0": 0.36517462699008085,
+    "1": 0.07773796886058032
+  },
+  "duplicate_rows_after_cleanup": 0,
+  "cross_split_duplicate_texts": 0
+}
