@@ -23,6 +23,8 @@ ORDER = ["chatgpt", "davinci", "cohere", "dolly"]
 NAMES = {"chatgpt": "ChatGPT", "davinci": "Davinci", "cohere": "Cohere", "dolly": "Dolly"}
 FEATS = ["word", "char", "combined"]
 SEEN, UNSEEN, INK = "#2F6DB5", "#B8501F", "#14213D"
+plt.rcParams.update({"font.size": 12, "axes.edgecolor": "#4A5568", "axes.labelcolor": INK,
+                     "xtick.color": INK, "ytick.color": INK, "axes.titleweight": "bold"})
 
 
 def fig_auroc(res, path):
@@ -41,7 +43,7 @@ def fig_auroc(res, path):
     axes[0].set_ylabel("Validation AUROC (axis starts at 0.8)")
     axes[0].legend(frameon=False, loc="lower left")
     fig.tight_layout()
-    fig.savefig(path, dpi=200)
+    fig.savefig(path, dpi=200, transparent=True)
     plt.close(fig)
 
 
@@ -50,7 +52,7 @@ def fig_gap(res, path):
     x = np.arange(len(ORDER))
     for i, (feat, color) in enumerate(zip(FEATS, [SEEN, "#E8915F", INK])):
         r = res[res.features == feat].set_index("generator").loc[ORDER]
-        ax.bar(x + (i - 1) * 0.27, 100 * r.gap_auroc, 0.26, color=color, label=feat,
+        ax.bar(x + (i - 1) * 0.27, 100 * r.gap_auroc, 0.26, color=color, label={"word": "Word", "char": "Character", "combined": "Combined"}[feat],
                yerr=[100 * (r.gap_auroc - r.gap_auroc_ci_low), 100 * (r.gap_auroc_ci_high - r.gap_auroc)],
                ecolor="#4A5568", capsize=3)
     ax.set_xticks(x, [NAMES[g] for g in ORDER])
@@ -59,7 +61,7 @@ def fig_gap(res, path):
     ax.legend(frameon=False)
     ax.spines[["top", "right"]].set_visible(False)
     fig.tight_layout()
-    fig.savefig(path, dpi=200)
+    fig.savefig(path, dpi=200, transparent=True)
     plt.close(fig)
 
 
@@ -87,9 +89,8 @@ def fig_confusion(res, path, feat="combined"):
                 ax.set_ylabel(f"{s.capitalize()} model\nactual", fontsize=12)
             if i == 1:
                 ax.set_xlabel("predicted", fontsize=11)
-    fig.suptitle(f"Confusion matrices, {feat} features, threshold 0.5 (validation; % of each actual row)", fontsize=13)
     fig.tight_layout()
-    fig.savefig(path, dpi=200)
+    fig.savefig(path, dpi=200, transparent=True)
     plt.close(fig)
 
 

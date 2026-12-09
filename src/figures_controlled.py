@@ -38,16 +38,17 @@ plt.rcParams.update({"font.size": 12, "axes.edgecolor": BODY, "axes.labelcolor":
                      "xtick.color": INK, "ytick.color": INK, "axes.titleweight": "bold"})
 
 
-def save(fig, path, bg):
+def save(fig, path):
+    """Save with a transparent background so the chart sits on any slide colour."""
     for ax in fig.axes:
-        ax.set_facecolor(bg)
+        ax.set_facecolor("none")
         ax.spines[["top", "right"]].set_visible(False)
     fig.tight_layout()
-    fig.savefig(path, dpi=200, facecolor=bg)
+    fig.savefig(path, dpi=200, transparent=True)
     plt.close(fig)
 
 
-def fix1_tuning(manifest, path, bg):
+def fix1_tuning(manifest, path):
     fig, ax = plt.subplots(figsize=(9, 4.6))
     for fold in manifest["folds"]:
         if fold["features"] != "combined":
@@ -63,10 +64,10 @@ def fix1_tuning(manifest, path, bg):
     ax.set_ylabel("Source-only validation AUROC")
     ax.set_title("C is chosen without ever scoring the held-out generator (circle = chosen)", fontsize=12)
     ax.legend(frameon=False, loc="lower right")
-    save(fig, path, bg)
+    save(fig, path)
 
 
-def fix2_cleanup(original, cleaned, path, bg):
+def fix2_cleanup(original, cleaned, path):
     changed = original.text.to_numpy() != cleaned.text.to_numpy()
     src = original.generator.where(original.label == 1, "human")
     share = pd.Series(changed).groupby(src.to_numpy()).mean().reindex(["human", *ORDER])
@@ -77,11 +78,11 @@ def fix2_cleanup(original, cleaned, path, bg):
         ax.text(v + 0.8, b.get_y() + b.get_height() / 2, f"{v:.0f}%", va="center", color=INK, fontsize=13)
     ax.set_xlabel("Passages changed by punctuation-spacing cleanup (train + validation)")
     ax.set_xlim(0, max(100 * share.values) * 1.2)
-    save(fig, path, bg)
+    save(fig, path)
     return share
 
 
-def fix3_cgrid(manifest, path, bg):
+def fix3_cgrid(manifest, path):
     fig, ax = plt.subplots(figsize=(9, 4.6))
     for feat in FEATS:
         folds = [f for f in manifest["folds"] if f["features"] == feat]
@@ -97,10 +98,10 @@ def fix3_cgrid(manifest, path, bg):
     ax.set_xlabel("Regularization C")
     ax.set_ylabel("Mean source-only AUROC (4 folds)")
     ax.legend(frameon=False, loc="lower right")
-    save(fig, path, bg)
+    save(fig, path)
 
 
-def fix4_training(manifest, path, bg):
+def fix4_training(manifest, path):
     seen = manifest["folds"][0]["train_counts_seen"]
     rows = {"Seen (all 4)": seen}
     for f in manifest["folds"]:
@@ -112,7 +113,7 @@ def fix4_training(manifest, path, bg):
     left = np.zeros(len(labels))
     for src in ["human", *ORDER]:
         vals = np.array([rows[l].get(src, 0) for l in labels])
-        ax.barh(labels, vals, left=left, color=palette[src], label=NAMES[src], edgecolor=bg, lw=1)
+        ax.barh(labels, vals, left=left, color=palette[src], label=NAMES[src], edgecolor=PAPER, lw=1)
         for i, v in enumerate(vals):
             if v:
                 ax.text(left[i] + v / 2, i, f"{v:,}", ha="center", va="center", fontsize=10,
@@ -120,10 +121,10 @@ def fix4_training(manifest, path, bg):
         left += vals
     ax.set_xlabel("Training passages (every set totals 16,776; same 8,388 humans)")
     ax.legend(frameon=False, ncol=5, loc="upper center", bbox_to_anchor=(0.5, -0.18))
-    save(fig, path, bg)
+    save(fig, path)
 
 
-def fix5_uncertainty(res, dom, path, bg):
+def fix5_uncertainty(res, dom, path):
     fig, axes = plt.subplots(1, 2, figsize=(13, 5), gridspec_kw={"width_ratios": [1.1, 1]})
     ax = axes[0]
     y = 0
@@ -157,10 +158,10 @@ def fix5_uncertainty(res, dom, path, bg):
     ax.set_xlabel("Gap by domain (points), 95% CI, combined features")
     ax.set_title("Smaller subsets, wider intervals")
     ax.legend(frameon=False, loc="lower right", fontsize=10)
-    save(fig, path, bg)
+    save(fig, path)
 
 
-def before_after(res, baseline, path, bg):
+def before_after(res, baseline, path):
     fig, ax = plt.subplots(figsize=(9, 4.4))
     x = np.arange(len(ORDER))
     b = baseline.set_index("generator").loc[ORDER]
@@ -175,10 +176,10 @@ def before_after(res, baseline, path, bg):
     ax.set_xticks(x, [NAMES[g] for g in ORDER])
     ax.set_ylabel("Seen − unseen AUROC (points)")
     ax.legend(frameon=False, loc="upper left")
-    save(fig, path, bg)
+    save(fig, path)
 
 
-def roc(pred, path, bg):
+def roc(pred, path):
     fig, axes = plt.subplots(1, 4, figsize=(14, 4), sharey=True)
     p = pred[pred.features == "combined"]
     for ax, g in zip(axes, ORDER):
@@ -193,10 +194,10 @@ def roc(pred, path, bg):
         ax.set_xlabel("Humans flagged (%)")
     axes[0].set_ylabel("AI passages caught (%)")
     axes[0].legend(frameon=False, loc="lower right")
-    save(fig, path, bg)
+    save(fig, path)
 
 
-def scores(pred, path, bg):
+def scores(pred, path):
     fig, axes = plt.subplots(1, 4, figsize=(14, 3.8), sharey=True)
     p = pred[pred.features == "combined"]
     bins = np.linspace(0, 1, 26)
@@ -209,10 +210,10 @@ def scores(pred, path, bg):
         ax.set_xlabel("Unseen model's AI score")
         ax.legend(frameon=False, fontsize=9, loc="center", bbox_to_anchor=(0.5, 0.55))
     axes[0].set_ylabel("Density")
-    save(fig, path, bg)
+    save(fig, path)
 
 
-def domain_heatmap(dom, path, bg):
+def domain_heatmap(dom, path):
     from matplotlib.colors import LinearSegmentedColormap
     cmap = LinearSegmentedColormap.from_list("gap", [PAPER, LIGHT, UNSEEN])
     d = dom[dom.features == "combined"].pivot(index="domain", columns="generator", values="gap_auroc")[ORDER]
@@ -227,12 +228,12 @@ def domain_heatmap(dom, path, bg):
     ax.set_xticks(range(4), [NAMES[g] for g in ORDER])
     ax.set_yticks(range(4), ["arXiv", "Wikipedia", "WikiHow", "Reddit"])
     ax.set_title("Seen − unseen AUROC (points), combined features")
-    save(fig, path, bg)
+    save(fig, path)
     for s in ax.spines.values():
         s.set_visible(False)
 
 
-def tpr(res, path, bg):
+def tpr(res, path):
     fig, ax = plt.subplots(figsize=(9, 4.2))
     c = res[res.features == "combined"].set_index("generator").loc[ORDER]
     y = np.arange(len(ORDER))[::-1]
@@ -247,7 +248,7 @@ def tpr(res, path, bg):
     ax.set_xlim(55, 102)
     ax.set_xlabel("AI passages caught while flagging 5% of humans (%)")
     ax.legend(frameon=False, loc="upper left")
-    save(fig, path, bg)
+    save(fig, path)
 
 
 def main(args):
@@ -263,16 +264,16 @@ def main(args):
     original = pd.read_parquet(args.data, filters=dev)
     cleaned = pd.read_parquet(args.cleaned, filters=dev)
     assert len(original) == len(cleaned) and (original.group.to_numpy() == cleaned.group.to_numpy()).all()
-    fix1_tuning(manifest, out / "fix1_tuning.png", PAPER2)
-    share = fix2_cleanup(original, cleaned, out / "fix2_cleanup.png", PAPER)
-    fix3_cgrid(manifest, out / "fix3_cgrid.png", PAPER2)
-    fix4_training(manifest, out / "fix4_training.png", PAPER)
-    fix5_uncertainty(res, dom, out / "fix5_uncertainty.png", PAPER2)
-    before_after(res, baseline, out / "before_after.png", PAPER)
-    roc(pred, out / "roc.png", PAPER2)
-    scores(pred, out / "scores.png", PAPER)
-    domain_heatmap(dom, out / "domain_heatmap.png", PAPER2)
-    tpr(res, out / "tpr.png", PAPER)
+    fix1_tuning(manifest, out / "fix1_tuning.png")
+    share = fix2_cleanup(original, cleaned, out / "fix2_cleanup.png")
+    fix3_cgrid(manifest, out / "fix3_cgrid.png")
+    fix4_training(manifest, out / "fix4_training.png")
+    fix5_uncertainty(res, dom, out / "fix5_uncertainty.png")
+    before_after(res, baseline, out / "before_after.png")
+    roc(pred, out / "roc.png")
+    scores(pred, out / "scores.png")
+    domain_heatmap(dom, out / "domain_heatmap.png")
+    tpr(res, out / "tpr.png")
     print("cleanup share changed:", (100 * share).round(1).to_dict())
     print(f"Wrote figures to {out}")
 

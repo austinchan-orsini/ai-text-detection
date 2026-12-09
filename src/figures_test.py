@@ -13,10 +13,10 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from figures_controlled import BODY, INK, LIGHT, NAMES, ORDER, PAPER, PAPER2, SEEN, UNSEEN, save
+from figures_controlled import BODY, INK, LIGHT, NAMES, ORDER, SEEN, UNSEEN, save
 
 
-def val_vs_test(val, test, path, bg):
+def val_vs_test(val, test, path):
     fig, ax = plt.subplots(figsize=(9, 4.4))
     x = np.arange(len(ORDER))
     for off, df, color, label in [(-0.17, val, SEEN, "Validation"), (0.17, test, UNSEEN, "Test (run once)")]:
@@ -31,10 +31,10 @@ def val_vs_test(val, test, path, bg):
     ax.set_ylabel("AUROC gap, seen − unseen (points)")
     ax.set_ylim(0, 7.5)
     ax.legend(frameon=False, loc="upper left")
-    save(fig, path, bg)
+    save(fig, path)
 
 
-def test_tpr(test, path, bg):
+def test_tpr(test, path):
     fig, ax = plt.subplots(figsize=(9, 4.2))
     c = test[test.features == "combined"].set_index("generator").loc[ORDER]
     y = np.arange(len(ORDER))[::-1]
@@ -49,10 +49,10 @@ def test_tpr(test, path, bg):
     ax.set_xlim(55, 102)
     ax.set_xlabel("Test AI passages caught at the frozen validation threshold (%)")
     ax.legend(frameon=False, loc="upper left")
-    save(fig, path, bg)
+    save(fig, path)
 
 
-def test_domain(dom, path, bg):
+def test_domain(dom, path):
     fig, ax = plt.subplots(figsize=(9, 4.2))
     c = dom[dom.features == "combined"]
     x = np.arange(len(ORDER))
@@ -71,7 +71,7 @@ def test_domain(dom, path, bg):
     ax.set_ylabel("Test AUROC gap (points)")
     ax.set_ylim(0, 24.5)
     ax.legend(frameon=False, loc="upper left")
-    save(fig, path, bg)
+    save(fig, path)
 
 
 def main(args):
@@ -80,9 +80,9 @@ def main(args):
     val = pd.read_csv(Path(args.val) / "validation_results.csv")
     test = pd.read_csv(Path(args.test) / "test_results.csv")
     dom = pd.read_csv(Path(args.test) / "test_per_domain.csv")
-    val_vs_test(val, test, out / "val_vs_test.png", PAPER)
-    test_tpr(test, out / "test_tpr.png", PAPER2)
-    test_domain(dom, out / "test_domain.png", PAPER)
+    val_vs_test(val, test, out / "val_vs_test.png")
+    test_tpr(test, out / "test_tpr.png")
+    test_domain(dom, out / "test_domain.png")
     print(f"Wrote figures to {out}")
 
 
