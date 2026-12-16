@@ -230,6 +230,16 @@ references/
 .DS_Store
 /.worktrees/
 
+# Generated presentation files (keep the builder, notebook, and editable notes)
+/presentation/assets/
+/presentation/notebook_figures/
+/presentation/present.html
+/presentation/slides.html
+/presentation/speaker-notes.txt
+/presentation/chart-data.json
+/presentation/*.pdf
+/presentation/*.pptx
+
 # Shared trained models belong in version control
 !/models/
 !/models/**

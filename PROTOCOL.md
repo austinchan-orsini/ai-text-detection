@@ -87,7 +87,7 @@ Per run: `cleanup_audit.json`, `manifest.json` (data hashes, environment,
 C searches, sampled counts by generator, training and evaluation row hashes,
 model hashes, thresholds, top features), `validation_predictions.parquet`,
 `validation_results.csv`, `validation_per_domain.csv`. Models are saved under
-`models/controlled/` (git-ignored).
+`models/controlled/` (intended to be committed to Git).
 
 ## Test split
 

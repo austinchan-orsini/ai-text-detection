@@ -29,8 +29,9 @@ python -m unittest discover -s tests              # checks
 ```
 
 Outputs: `results/controlled_validation/` (validation) and `results/controlled_test/`
-(test). Cleaned data (`data/m4_subset_cleaned.parquet`) and models
-(`models/controlled/`) are rebuilt by the commands and not committed.
+(test). Cleaned data (`data/m4_subset_cleaned.parquet`) is rebuilt by the commands
+and not committed. Trained models under `models/controlled/` belong in version
+control.
 
 An earlier pipeline (branch `main`, commit `8030282`) was evaluated on the test
 split on December 8, 2026. Reports of the test results above must disclose this.
